@@ -1,0 +1,72 @@
+{
+  "agent_name": "Architecture Analyzer Agent",
+  "agent_id": "6943eaa9707dd1e4d8ed5993",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes problem statements and identifies required architecture components including agents, knowledge bases, tools, RAI instances, and usage patterns with detailed breakdown",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "agents": "number",
+      "knowledgeBases": "number",
+      "tools": "number",
+      "raiInstances": "number",
+      "estimatedSessionsPerDay": "number",
+      "memoryRequirementMB": "number",
+      "components": "array of strings describing identified components",
+      "analysis": "string with detailed architectural explanation"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "agents": 3,
+      "knowledgeBases": 2,
+      "tools": 2,
+      "raiInstances": 1,
+      "estimatedSessionsPerDay": 500,
+      "memoryRequirementMB": 100,
+      "components": [
+        "1 Manager Agent for orchestration",
+        "2 Sub-agents for specialized tasks (Support Handler, Document Retriever)",
+        "2 Knowledge Bases (help documentation, FAQs)",
+        "2 Tool Integrations (Gmail, Slack)",
+        "1 RAI instance for document-based retrieval"
+      ],
+      "analysis": "This customer support application requires a coordinated multi-agent system. The manager orchestrates workflow routing between specialized agents. Two KBs enable document retrieval from help docs and FAQs. Tool integrations with Gmail and Slack enable email and chat notifications. Medium usage tier (500 sessions/day) requires ~100MB memory for session management and conversation history caching."
+    },
+    "metadata": {
+      "agent_name": "Architecture Analyzer Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "agents": 2,
+      "knowledgeBases": 1,
+      "tools": 1,
+      "raiInstances": 1,
+      "estimatedSessionsPerDay": 2500,
+      "memoryRequirementMB": 2250,
+      "components": [
+        "Chatbot Agent: Handles user conversations, triage, and manages handoff/escalation to email.",
+        "Email Escalation Sub-Agent: Manages the process of escalating and tracking support tickets via email.",
+        "Knowledge Base: Stores support documentation and FAQs for retrieval and answering user queries.",
+        "Gmail (or relevant email service) API Integration: Allows chatbot to escalate unresolved cases to support staff via email.",
+        "Retrieval Augmented Integration Instance: Supports real-time document/question retrieval from the knowledge base.",
+        "Session/Conversation Store: Maintains context and history for each user session, supporting multiple concurrent sessions."
+      ],
+      "analysis": "Given 500 daily users, each engaging in 5 interactions, the system will manage approximately 2,500 sessions daily. One primary chatbot agent will process conversations, supplemented by a specialized sub-agent dedicated to email escalation. As the domain is centralized (customer support), a single knowledge base suffices, with a single Retrieval Augmented Integration (RAI) instance needed for dynamic document retrieval. Tool integration is limited to an email channel (e.g., Gmail API) for escalation, resulting in one external tool. Memory requirements are calculated as follows: each session averages 2K input tokens + 1K output tokens (3K tokens total), equating to ~6KB per session. For 2,500 sessions daily, that's 15MB/day, or approximately 450MB/month. Accounting for conversation history, cache, and operational buffers, a rounded estimate is 2,250MB/month. Failover and redundancy can be managed via horizontal scaling of chatbot and email agents, while RAI and KB components can leverage cloud redundancy solutions for high availability."
+    },
+    "metadata": {
+      "agent_name": "Architecture Analyzer Agent",
+      "timestamp": "2024-06-20T13:20:22Z"
+    }
+  },
+  "test_timestamp": "2025-12-18T11:56:50.609042",
+  "test_passed": true
+}

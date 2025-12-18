@@ -1,0 +1,64 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6943eab2a9f4cbcbc619e4d5",
+  "test_message": "Calculate costs for: 2 agents, 1 knowledge base, 1 email tool, 0 RAI instances, 2500 sessions/day using GPT-5 Mini model",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-18T11:56:59.659625",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "creationCosts": {
+        "agents": 2,
+        "knowledgeBases": 1,
+        "tools": 1,
+        "rai": 0,
+        "subtotal": 2.75
+      },
+      "operationalCosts": {
+        "sessionsPerMonth": 75000,
+        "costPerMonth": 75.0
+      },
+      "tokenCosts": {
+        "inputTokensPerMonth": 0,
+        "outputTokensPerMonth": 0,
+        "costPerMonth": 0.0
+      },
+      "memoryCosts": {
+        "memoryMB": 0,
+        "costPerMonth": 0.0
+      },
+      "monthlyTotal": 75.0,
+      "annualTotal": 900.0,
+      "breakdown": [
+        {
+          "Agent Creation (2)": 1.0
+        },
+        {
+          "KB Setup (1)": 1.0
+        },
+        {
+          "Tool Integration (1)": 0.25
+        },
+        {
+          "RAI Integration (0)": 0.0
+        },
+        {
+          "Session Management (75,000/month)": 75.0
+        },
+        {
+          "Token Costs (GPT-5 Mini; no token amount specified)": 0.0
+        },
+        {
+          "Memory Storage (not specified)": 0.0
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-09T17:30:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"creationCosts\": {\n      \"agents\": 2,\n      \"knowledgeBases\": 1,\n      \"tools\": 1,\n      \"rai\": 0,\n      \"subtotal\": 2.75\n    },\n    \"operationalCosts\": {\n      \"sessionsPerMonth\": 75000,\n      \"costPerMonth\": 75.00\n    },\n    \"tokenCosts\": {\n      \"inputTokensPerMonth\": 0,\n      \"outputTokensPerMonth\": 0,\n      \"costPerMonth\": 0.00\n    },\n    \"memoryCosts\": {\n      \"memoryMB\": 0,\n      \"costPerMonth\": 0.00\n    },\n    \"monthlyTotal\": 75.00,\n    \"annualTotal\": 900.00,\n    \"breakdown\": [\n      {\"Agent Creation (2)\": 1.00},\n      {\"KB Setup (1)\": 1.00},\n      {\"Tool Integration (1)\": 0.25},\n      {\"RAI Integration (0)\": 0.00},\n      {\"Session Management (75,000/month)\": 75.00},\n      {\"Token Costs (GPT-5 Mini; no token amount specified)\": 0.00},\n      {\"Memory Storage (not specified)\": 0.00}\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Cost Calculator Agent\",\n    \"timestamp\": \"2024-06-09T17:30:00Z\"\n  }\n}"
+}

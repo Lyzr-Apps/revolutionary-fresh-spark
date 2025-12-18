@@ -1,0 +1,185 @@
+{
+  "workflow_name": "Lyzr Credit Calculator Application",
+  "workflow_description": "A multi-agent system for estimating credits and costs for Lyzr AI applications",
+  "created_at": "2025-12-18",
+  "agents": [
+    {
+      "agent_id": "6943eaa9707dd1e4d8ed5993",
+      "agent_name": "Architecture Analyzer Agent",
+      "agent_type": "Sub-Agent",
+      "description": "Analyzes problem statement to identify required agents, knowledge bases, tools, RAI requirements, sessions, memory needs, and estimates daily/monthly usage patterns for each component",
+      "role": "Architecture Analysis Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": [],
+      "position": {"x": 200, "y": 350},
+      "response_schema_file": "/app/project/response_schemas/architecture_analyzer_agent_response.json"
+    },
+    {
+      "agent_id": "6943eab2a9f4cbcbc619e4d5",
+      "agent_name": "Cost Calculator Agent",
+      "agent_type": "Sub-Agent",
+      "description": "Applies Lyzr pricing matrix to architecture components, calculates token costs based on model selection and estimated I/O volumes, generates itemized cost breakdown with totals",
+      "role": "Cost Estimation Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "position": {"x": 600, "y": 350},
+      "response_schema_file": "/app/project/response_schemas/cost_calculator_agent_response.json"
+    },
+    {
+      "agent_id": "6943eabd4f5531c6f3c73f5a",
+      "agent_name": "Credit Estimation Coordinator",
+      "agent_type": "Manager",
+      "description": "Orchestrates the analysis workflow, routes problem statement to specialized agents, and aggregates architecture design with cost calculations into comprehensive estimation report",
+      "role": "Workflow Orchestrator and Estimation Manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        {
+          "id": "6943eaa9707dd1e4d8ed5993",
+          "name": "Architecture Analyzer Agent",
+          "usage_description": "Analyzes problem statement to identify required components and estimate usage patterns"
+        },
+        {
+          "id": "6943eab2a9f4cbcbc619e4d5",
+          "name": "Cost Calculator Agent",
+          "usage_description": "Applies pricing matrix and generates cost breakdown based on architecture analysis"
+        }
+      ],
+      "position": {"x": 400, "y": 150},
+      "response_schema_file": "/app/project/response_schemas/credit_estimation_coordinator_response.json"
+    }
+  ],
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "start",
+        "label": "User Input: Problem Statement",
+        "type": "input",
+        "description": "User provides problem statement, usage tier, and model preference",
+        "position": {"x": 400, "y": 50}
+      },
+      {
+        "id": "credit_estimation_coordinator",
+        "label": "Credit Estimation Coordinator (Manager)",
+        "type": "manager",
+        "description": "Orchestrates the analysis workflow, routes to specialized agents",
+        "agent_id": "6943eabd4f5531c6f3c73f5a",
+        "position": {"x": 400, "y": 150}
+      },
+      {
+        "id": "architecture_analyzer",
+        "label": "Architecture Analyzer Agent",
+        "type": "agent",
+        "description": "Analyzes problem to identify required components and estimate usage",
+        "agent_id": "6943eaa9707dd1e4d8ed5993",
+        "position": {"x": 200, "y": 350}
+      },
+      {
+        "id": "cost_calculator",
+        "label": "Cost Calculator Agent",
+        "type": "agent",
+        "description": "Applies pricing matrix and calculates costs",
+        "agent_id": "6943eab2a9f4cbcbc619e4d5",
+        "position": {"x": 600, "y": 350}
+      },
+      {
+        "id": "aggregation",
+        "label": "Aggregation & Report Generation",
+        "type": "process",
+        "description": "Combines architecture analysis with cost calculations",
+        "position": {"x": 400, "y": 500}
+      },
+      {
+        "id": "output",
+        "label": "Comprehensive Estimation Report",
+        "type": "output",
+        "description": "Final report with architecture overview and cost breakdown",
+        "position": {"x": 400, "y": 600}
+      }
+    ],
+    "edges": [
+      {
+        "from": "start",
+        "to": "credit_estimation_coordinator",
+        "label": "Problem statement + params"
+      },
+      {
+        "from": "credit_estimation_coordinator",
+        "to": "architecture_analyzer",
+        "label": "Route for analysis"
+      },
+      {
+        "from": "architecture_analyzer",
+        "to": "cost_calculator",
+        "label": "Architecture details"
+      },
+      {
+        "from": "cost_calculator",
+        "to": "aggregation",
+        "label": "Cost breakdown"
+      },
+      {
+        "from": "aggregation",
+        "to": "output",
+        "label": "Complete report"
+      }
+    ]
+  },
+  "pricing_matrix": {
+    "one_time_costs": {
+      "agent_creation": 0.50,
+      "kb_setup": 1.00,
+      "tool_integration": 0.25,
+      "rai_instance": 0.75
+    },
+    "operational_costs": {
+      "session_management": 0.001,
+      "memory_storage_per_mb_month": 0.0001
+    },
+    "token_pricing": {
+      "gpt_5": {
+        "input_per_1k_tokens": 0.0003,
+        "output_per_1k_tokens": 0.0006
+      },
+      "gpt_5_mini": {
+        "input_per_1k_tokens": 0.00003,
+        "output_per_1k_tokens": 0.00006
+      },
+      "gpt_5_nano": {
+        "input_per_1k_tokens": 0.000003,
+        "output_per_1k_tokens": 0.000006
+      },
+      "gpt_4_1": {
+        "input_per_1k_tokens": 0.00001,
+        "output_per_1k_tokens": 0.00003
+      }
+    }
+  },
+  "usage_tiers": {
+    "low": {
+      "sessions_per_day": 100,
+      "avg_input_tokens_per_session": 2000,
+      "avg_output_tokens_per_session": 1000
+    },
+    "medium": {
+      "sessions_per_day": 500,
+      "avg_input_tokens_per_session": 2000,
+      "avg_output_tokens_per_session": 1000
+    },
+    "high": {
+      "sessions_per_day": 2000,
+      "avg_input_tokens_per_session": 2000,
+      "avg_output_tokens_per_session": 1000
+    }
+  },
+  "trigger": "Calculate Credits button on Calculator Screen"
+}

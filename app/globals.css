@@ -84,6 +84,19 @@ body {
   }
 }
 
+/* Lyzr Brand Colors */
+@layer base {
+  :root {
+    --lyzr-dark-navy: #1a1f36;
+    --lyzr-electric-blue: #0066FF;
+  }
+
+  /* Monospace font for numbers */
+  .font-mono {
+    font-family: 'Courier New', 'Monaco', 'Menlo', monospace;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

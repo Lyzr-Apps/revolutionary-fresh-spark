@@ -1,0 +1,135 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "6943eab2a9f4cbcbc619e4d5",
+  "agent_purpose": "calculator",
+  "description": "Calculates comprehensive costs for AI agent implementations using Lyzr pricing matrix, including one-time setup costs, operational costs, and token-based charges with itemized breakdown",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "creationCosts": {
+        "agents": "number (total setup cost for agents)",
+        "knowledgeBases": "number (total setup cost for KBs)",
+        "tools": "number (total setup cost for tools)",
+        "rai": "number (total setup cost for RAI)",
+        "subtotal": "number (total one-time costs)"
+      },
+      "operationalCosts": {
+        "sessionsPerMonth": "number",
+        "costPerMonth": "number"
+      },
+      "tokenCosts": {
+        "inputTokensPerMonth": "number",
+        "outputTokensPerMonth": "number",
+        "costPerMonth": "number"
+      },
+      "memoryCosts": {
+        "memoryMB": "number",
+        "costPerMonth": "number"
+      },
+      "monthlyTotal": "number",
+      "annualTotal": "number",
+      "breakdown": "array of strings with itemized cost descriptions"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "creationCosts": {
+        "agents": 1.5,
+        "knowledgeBases": 2.0,
+        "tools": 0.5,
+        "rai": 0.75,
+        "subtotal": 4.75
+      },
+      "operationalCosts": {
+        "sessionsPerMonth": 15000,
+        "costPerMonth": 15.0
+      },
+      "tokenCosts": {
+        "inputTokensPerMonth": 30000000,
+        "outputTokensPerMonth": 15000000,
+        "costPerMonth": 36.0
+      },
+      "memoryCosts": {
+        "memoryMB": 100,
+        "costPerMonth": 0.01
+      },
+      "monthlyTotal": 51.01,
+      "annualTotal": 612.12,
+      "breakdown": [
+        "Agent Creation: $1.50 (3 agents \u00d7 $0.50)",
+        "Knowledge Base Setup: $2.00 (2 KBs \u00d7 $1.00)",
+        "Tool Integration: $0.50 (2 tools \u00d7 $0.25)",
+        "RAI Instance: $0.75 (1 instance \u00d7 $0.75)",
+        "Monthly Sessions: $15.00 (15,000 sessions \u00d7 $0.001)",
+        "Input Token Costs: $30.00 (30M tokens \u00d7 $0.00001)",
+        "Output Token Costs: $6.00 (15M tokens \u00d7 $0.00003)",
+        "Memory Storage: $0.01 (100 MB \u00d7 $0.0001)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "creationCosts": {
+        "agents": 2,
+        "knowledgeBases": 1,
+        "tools": 1,
+        "rai": 0,
+        "subtotal": 2.75
+      },
+      "operationalCosts": {
+        "sessionsPerMonth": 75000,
+        "costPerMonth": 75.0
+      },
+      "tokenCosts": {
+        "inputTokensPerMonth": 0,
+        "outputTokensPerMonth": 0,
+        "costPerMonth": 0.0
+      },
+      "memoryCosts": {
+        "memoryMB": 0,
+        "costPerMonth": 0.0
+      },
+      "monthlyTotal": 75.0,
+      "annualTotal": 900.0,
+      "breakdown": [
+        {
+          "Agent Creation (2)": 1.0
+        },
+        {
+          "KB Setup (1)": 1.0
+        },
+        {
+          "Tool Integration (1)": 0.25
+        },
+        {
+          "RAI Integration (0)": 0.0
+        },
+        {
+          "Session Management (75,000/month)": 75.0
+        },
+        {
+          "Token Costs (GPT-5 Mini; no token amount specified)": 0.0
+        },
+        {
+          "Memory Storage (not specified)": 0.0
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-09T17:30:00Z"
+    }
+  },
+  "test_timestamp": "2025-12-18T11:56:59.660597",
+  "test_passed": true
+}

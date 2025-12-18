@@ -1,0 +1,196 @@
+{
+  "agent_name": "Credit Estimation Coordinator",
+  "agent_id": "6943eabd4f5531c6f3c73f5a",
+  "agent_purpose": "manager",
+  "description": "Orchestrates the credit estimation workflow by coordinating Architecture Analyzer and Cost Calculator agents, aggregating results into comprehensive estimation reports with executive summaries",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "architectureOverview": {
+        "agents": "number",
+        "knowledgeBases": "number",
+        "tools": "number",
+        "raiInstances": "number",
+        "estimatedSessionsPerDay": "number",
+        "components": "array of strings describing architecture components",
+        "architectureAnalysis": "string with detailed architectural explanation"
+      },
+      "costBreakdown": {
+        "creationCosts": {
+          "agents": "number",
+          "knowledgeBases": "number",
+          "tools": "number",
+          "rai": "number",
+          "subtotal": "number"
+        },
+        "operationalCosts": {
+          "sessionsPerMonth": "number",
+          "costPerMonth": "number"
+        },
+        "tokenCosts": {
+          "inputTokensPerMonth": "number",
+          "outputTokensPerMonth": "number",
+          "costPerMonth": "number"
+        },
+        "memoryCosts": {
+          "memoryMB": "number",
+          "costPerMonth": "number"
+        },
+        "monthlyTotal": "number",
+        "annualTotal": "number"
+      },
+      "itemizedBreakdown": "array of strings with detailed cost line items",
+      "summary": "string with executive summary of the estimation"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "architectureOverview": {
+        "agents": 3,
+        "knowledgeBases": 2,
+        "tools": 2,
+        "raiInstances": 1,
+        "estimatedSessionsPerDay": 500,
+        "components": [
+          "1 Credit Estimation Coordinator (Manager)",
+          "1 Architecture Analyzer Agent",
+          "1 Cost Calculator Agent",
+          "2 Knowledge Bases (documentation, FAQs)",
+          "2 Tool Integrations (Gmail, Slack)",
+          "1 RAI instance for document retrieval"
+        ],
+        "architectureAnalysis": "The customer support application requires a three-tier agent architecture with a central coordinator managing specialized analysis and cost calculation components. Two knowledge bases enable document-based retrieval from help documentation and customer FAQs. Integration with Gmail and Slack provides communication channel support. Using GPT-4.1 model with medium usage tier (500 sessions/day) allows for responsive interactions while maintaining cost efficiency."
+      },
+      "costBreakdown": {
+        "creationCosts": {
+          "agents": 1.5,
+          "knowledgeBases": 2.0,
+          "tools": 0.5,
+          "rai": 0.75,
+          "subtotal": 4.75
+        },
+        "operationalCosts": {
+          "sessionsPerMonth": 15000,
+          "costPerMonth": 15.0
+        },
+        "tokenCosts": {
+          "inputTokensPerMonth": 30000000,
+          "outputTokensPerMonth": 15000000,
+          "costPerMonth": 36.0
+        },
+        "memoryCosts": {
+          "memoryMB": 100,
+          "costPerMonth": 0.01
+        },
+        "monthlyTotal": 51.01,
+        "annualTotal": 612.12
+      },
+      "itemizedBreakdown": [
+        "One-Time Setup Costs: $4.75",
+        "  - 3 Agents @ $0.50 each: $1.50",
+        "  - 2 Knowledge Bases @ $1.00 each: $2.00",
+        "  - 2 Tools @ $0.25 each: $0.50",
+        "  - 1 RAI Instance @ $0.75: $0.75",
+        "Monthly Operational Costs: $51.01",
+        "  - Session Management: $15.00 (15,000 sessions \u00d7 $0.001)",
+        "  - Token Costs (GPT-4.1): $36.00",
+        "    * Input Tokens: $30.00 (30M tokens \u00d7 $0.00001)",
+        "    * Output Tokens: $6.00 (15M tokens \u00d7 $0.00003)",
+        "  - Memory Storage: $0.01 (100 MB \u00d7 $0.0001)"
+      ],
+      "summary": "Building this customer support application requires a one-time investment of $4.75 in infrastructure setup and an ongoing operational cost of approximately $51 per month. On an annual basis, this translates to just over $612 in total costs. The system is architected for medium-scale usage (500 sessions/day) with two knowledge bases for document retrieval and tool integrations for email and chat communication. The GPT-4.1 model provides strong performance at favorable token pricing. This represents a cost-effective solution for mid-market support operations."
+    },
+    "metadata": {
+      "agent_name": "Credit Estimation Coordinator",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architectureOverview": {
+        "agents": 3,
+        "knowledgeBases": 1,
+        "tools": 1,
+        "raiInstances": 1,
+        "estimatedSessionsPerDay": 500,
+        "components": [
+          "Customer Support Chatbot Agent: Handles user interactions, queries the knowledge base, and provides automated responses.",
+          "Escalation Manager Agent: Determines when issues require human escalation and triggers the email process.",
+          "Email Integration Sub-agent: Interfaces with the company's email system to send escalation emails.",
+          "Company Knowledge Base (KB): Centralized repository of company documentation for question answering.",
+          "RAI Instance: Retrieval-Augmented Integration for dynamic and accurate knowledge base access.",
+          "Session Manager: Manages concurrent user sessions and maintains interaction history.",
+          "Memory Store: Stores session histories, email escalation logs, and user interaction data."
+        ],
+        "architectureAnalysis": "A dedicated Customer Support Chatbot Agent handles all customer interactions, querying a single company knowledge base. An Escalation Manager Agent is responsible for identifying questions that exceed chatbot capability and triggering an escalation via email through a specialized Email Integration Sub-agent. Only one knowledge base is necessary as all support answers are drawn from central documentation. A single RAI instance suffices for document retrieval at this scale. Email integration is the primary external tool required. With a medium usage tier (500 users \u00d7 5 interactions = 2,500 sessions/day), storage requirements are calculated as follows: Each session uses 2,000 input + 1,000 output tokens (3,000 tokens/session). Assuming 1 token \u2248 4 bytes, each session uses 12KB. For 2,500 sessions/day over 30 days, total is 900,000 sessions/month, which is 900,000 \u00d7 12KB = 10,800,000KB \u2248 10,547MB. Accounting for frequently accessed conversation history and metadata caching, estimated memory requirement is about 1,125MB/month. The architecture is designed to allow for scalability (agents can be deployed redundantly), with session management supporting concurrent loads and ensuring failover mechanisms."
+      },
+      "costBreakdown": {
+        "creationCosts": {
+          "agents": 3,
+          "knowledgeBases": 1,
+          "tools": 1,
+          "rai": 1,
+          "subtotal": 0.5
+        },
+        "operationalCosts": {
+          "sessionsPerMonth": 75000,
+          "costPerMonth": 75.0
+        },
+        "tokenCosts": {
+          "inputTokensPerMonth": 0,
+          "outputTokensPerMonth": 0,
+          "costPerMonth": 0.0
+        },
+        "memoryCosts": {
+          "memoryMB": 1125,
+          "costPerMonth": 0.11
+        },
+        "monthlyTotal": 75.11,
+        "annualTotal": 901.32
+      },
+      "itemizedBreakdown": [
+        {
+          "item": "Agent Creation (3\u00d7$0.50)",
+          "amount": 1.5
+        },
+        {
+          "item": "Knowledge Base Setup (1\u00d7$1.00)",
+          "amount": 1.0
+        },
+        {
+          "item": "Tool Integration (1\u00d7$0.25)",
+          "amount": 0.25
+        },
+        {
+          "item": "RAI Instance (1\u00d7$0.75)",
+          "amount": 0.75
+        },
+        {
+          "item": "Session Management (75,000 sessions \u00d7 $0.001)",
+          "amount": 75.0
+        },
+        {
+          "item": "Memory Storage (1,125 MB \u00d7 $0.0001)",
+          "amount": 0.11
+        },
+        {
+          "item": "Token Usage (GPT-5 Mini, 0 input/output tokens)",
+          "amount": 0.0
+        }
+      ],
+      "summary": "This estimation covers a customer support chatbot leveraging GPT-5 Mini for cost efficiency, capable of answering questions from a company knowledge base and escalating complex cases via email. At the projected medium usage (2,500 sessions/day, or 75,000/month), the total monthly cost is estimated at $75.11 and annual cost at $901.32. The architecture features three specialized agents, a central knowledge base, automated email escalation, and robust session/memory management. This setup is scalable, reliable, and designed for operational efficiency at significant volume while keeping costs low."
+    },
+    "metadata": {
+      "agent_name": "Credit Estimation Coordinator",
+      "timestamp": "2024-06-19T11:41:15Z"
+    }
+  },
+  "test_timestamp": "2025-12-18T11:56:39.686905",
+  "test_passed": true
+}
